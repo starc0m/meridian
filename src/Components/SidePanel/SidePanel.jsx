@@ -6,13 +6,14 @@ import Navbar from '../Navbar/Navbar'
 
 import styles from './SidePanel.module.css'
 
-const SidePanel = ({ open, onClose, setOpenModal }) => {
+const SidePanel = ({ open, onClose, setOpenSidebar }) => {
 
   useEffect(() => {
       const handleResize = () => {
         if (window.innerWidth > 1050) {
           onClose();
         }
+
       };
 
       window.addEventListener('resize', handleResize);
@@ -23,7 +24,7 @@ const SidePanel = ({ open, onClose, setOpenModal }) => {
 
   return (
     createPortal(
-      <div id='BG' className={styles.background} onClick={onClose} style={{ pointerEvents: open ? 'auto' : 'none' }}>
+      <div id='BG' className={styles.background} onClick={onClose} style={{ pointerEvents: open ? 'auto' : 'none'}}>
         <aside onClick={(e)=> e.stopPropagation()} className={`${styles.sidePanel} ${styles[open ? 'open' : 'closed']}`} >
           <span className={styles[open ? '' : 'closeButton']} style={{
             fontSize: '24px',
@@ -35,7 +36,7 @@ const SidePanel = ({ open, onClose, setOpenModal }) => {
           }} onClick={onClose}>&times;</span>
           <div>
             <Navbar col={true} />
-            <HeaderActions setOpenModal={setOpenModal}  />
+            <HeaderActions setOpenModal={setOpenSidebar}  />
           </div>
         </aside>
       </div>, document.body)

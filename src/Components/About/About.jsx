@@ -1,17 +1,20 @@
 import styles from './Aboute.module.css'
 import hall from './../../assets/hall.png'
+import { useLang } from '../../i18n/LangContext'
 
 const Aboute = () => {
+  const { t } = useLang();
+
   return (
     <>
       <div className={styles.container} >
         <div className={styles.texts}>
-          <h6 className={styles.subtitle}>Атмосфера Меридиана</h6>
+          <h6 className={styles.subtitle}>{t('about.subtitle')}</h6>
 
-          <h1 className={styles.title}>Где время замедляет свой ход</h1>
+          <h1 className={styles.title}>{t('about.title')}</h1>
 
-          <p className={styles.description}>Интерьер нашего ресторана спроектирован как тихая гавань в сердце мегаполиса. Стеклянный купол над каминной зоной, натуральный тесаный камень, обилие живой зелени и скрытые приватные кабинеты создают ауру исключительности.</p>
-          <p className={styles.description}>Каждый вечер у нас звучит мягкий живой джаз, а освещение настраивается индивидуально для каждого столика, чтобы ваш ужин прошел в идеальной уединенной обстановке.</p>
+          <p className={styles.description}>{t('about.text1')}</p>
+          <p className={styles.description}>{t('about.text2')}</p>
 
         </div>
 

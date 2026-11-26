@@ -41,7 +41,7 @@ function App() {
         {size === "lg" ? (
           <>
             <LogoContainer />
-            <Navbar />
+            <Navbar  />
             <HeaderActions/>
           </>
         ) : size === "md" ? (
@@ -69,8 +69,6 @@ function App() {
 
       <Routes>
         <Route path="/" element={<><Home /></>} />
-
-
       </Routes>
     </>
   )

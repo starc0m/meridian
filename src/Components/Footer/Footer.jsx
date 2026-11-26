@@ -2,18 +2,19 @@ import styles from './Footer.module.css';
 import { FaInstagram } from "react-icons/fa6";
 import { FaWhatsapp } from "react-icons/fa";
 import { FaTelegramPlane } from "react-icons/fa";
+import { useLang } from '../../i18n/LangContext';
 
 const Footer = () => {
+  const { t } = useLang()
   return (
     <footer className={styles.footer}>
       <div className={styles.topSection}>
 
         {/* Колонка 1: Логотип и описание */}
         <div className={styles.brandColumn}>
-          <h2 className={styles.logo}>МЕРИДИАН</h2>
+          <h2 className={styles.logo}>{t('footer.logo')}</h2>
           <p className={styles.description}>
-            Премиальный гастрономический ресторан в самом центре города.
-            Авторская кухня, винный погреб и незабываемая атмосфера уюта.
+            {t('footer.description')}
           </p>
           <div className={styles.socials}>
             {/* Instagram */}
@@ -33,18 +34,18 @@ const Footer = () => {
 
         {/* Контакты */}
         <div className={styles.infoColumn}>
-          <h3 className={styles.columnTitle}>КОНТАКТЫ</h3>
+          <h3 className={styles.columnTitle}>{t('footer.contactsTitle')}</h3>
           <a href="tel:+74951234567" className={styles.highlightLink}>+7 (495) 123-45-67</a>
           <a href="mailto:info@meridian-restaurant.ru" className={styles.textLink}>info@meridian-restaurant.ru</a>
-          <p className={styles.text}>ул. Пятницкая, дом 24, Москва</p>
+          <p className={styles.text}>{t('footer.address')}</p>
         </div>
 
         {/* Время работы */}
         <div className={styles.infoColumn}>
-          <h3 className={styles.columnTitle}>ВРЕМЯ РАБОТЫ</h3>
-          <p className={styles.text}>Вс - Чт: 12:00 - 23:00</p>
-          <p className={styles.text}>Пт - Сб: 12:00 - 01:00</p>
-          <p className={styles.highlightText}>Кухня работает до 22:30</p>
+          <h3 className={styles.columnTitle}>{t('footer.hoursTitle')}</h3>
+          <p className={styles.text}>{t('footer.hours1')}</p>
+          <p className={styles.text}>{t('footer.hours2')}</p>
+          <p className={styles.highlightText}>{t('footer.kitchenHours')}</p>
         </div>
 
       </div>
@@ -53,11 +54,11 @@ const Footer = () => {
 
       <div className={styles.bottomSection}>
         <p className={styles.copyright}>
-          © 2024 Ресторан «Меридиан». Все права защищены
+          {t('footer.copyright')}
         </p>
         <div className={styles.legalLinks}>
-          <a href="#" className={styles.legalLink}>Политика конфиденциальности</a>
-          <a href="#" className={styles.legalLink}>Правила бронирования</a>
+          <a href="#" className={styles.legalLink}>{t('footer.privacy')}</a>
+          <a href="#" className={styles.legalLink}>{t('footer.bookingRules')}</a>
         </div>
       </div>
     </footer>

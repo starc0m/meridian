@@ -1,17 +1,19 @@
+import { useLang } from '../../i18n/LangContext';
 import styles from './Howblock.module.css'
 import { FaRegCheckCircle } from "react-icons/fa";
 
 
 function Howblock() {
 
+  const { t } = useLang()
 
     return (
         <>
             <div className={styles.countainer}>
                 <div className={styles.header}>
-                    <h6 className={styles.subtitle}>Быстро & Просто</h6>
-                    <h1 className={styles.title}>Как забронировать визит</h1>
-                    <p className={styles.text}>Всего за три простых шага вы гарантируете себе идеальный вечер в нашем ресторане без лишнего ожидания.</p>
+                    <h6 className={styles.subtitle}>{t('how.subtitle')}</h6>
+                    <h1 className={styles.title}>{t('how.title')}</h1>
+                    <p className={styles.text}>{t('how.text')}</p>
                 </div>
                 <div className={styles.cardlist}>
                     <div className={styles.card}>
@@ -21,8 +23,8 @@ function Howblock() {
                             <FaRegCheckCircle color='gray' size={'20px'}/>
                         </div>
                         <section className={styles.info}>
-                            <h4>Выберите параметры</h4>
-                            <p>Определите подходящую дату, точное время визита и количество гостей в интерактивной форме.</p>
+                            <h4>{t('how.step1.title')}</h4>
+                            <p>{t('how.step1.text')}</p>
                         </section>
                     </div>
                     <div className={styles.card}>
@@ -32,8 +34,8 @@ function Howblock() {
                             <FaRegCheckCircle color='gray' size={'20px'}/>
                         </div>
                         <section className={styles.info}>
-                            <h4>Выберите параметры</h4>
-                            <p>Определите подходящую дату, точное время визита и количество гостей в интерактивной форме.</p>
+                            <h4>{t('how.step2.title')}</h4>
+                            <p>{t('how.step2.text')}.</p>
                         </section>
                     </div>
                     <div className={styles.card}>
@@ -43,8 +45,8 @@ function Howblock() {
                             <FaRegCheckCircle color='gray' size={'20px'}/>
                         </div>
                         <section className={styles.info}>
-                            <h4>Выберите параметры</h4>
-                            <p>Определите подходящую дату, точное время визита и количество гостей в интерактивной форме.</p>
+                            <h4>{t('how.step3.title')}</h4>
+                            <p>{t('how.step3.text')}</p>
                         </section>
                     </div>
 

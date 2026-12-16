@@ -9,15 +9,23 @@ const DEFAULT_LANG = 'ru';
 const STORAGE_KEY = 'lang';
 
 function getInitialLang() {
-  const stored = localStorage.getItem(STORAGE_KEY);
-  return SUPPORTED_LANGS.includes(stored) ? stored : DEFAULT_LANG;
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    return SUPPORTED_LANGS.includes(stored) ? stored : DEFAULT_LANG;
+  } catch {
+    return DEFAULT_LANG;
+  }
 }
 
 export function LangProvider({ children }) {
   const [lang, setLang] = useState(getInitialLang);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, lang);
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      // Storage can be unavailable in restricted browser contexts.
+    }
     document.documentElement.lang = lang;
   }, [lang]);
 

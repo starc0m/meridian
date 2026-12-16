@@ -10,10 +10,10 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <LangProvider>
       <BrowserRouter>
+
         <App />
+
       </BrowserRouter>
     </LangProvider>
-
-
-    </StrictMode>
+  </StrictMode>
 )

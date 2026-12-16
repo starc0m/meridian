@@ -11,12 +11,15 @@
     "bp": "vite build && vite preview"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
     "react": "^19.2.8",
     "react-datepicker": "^9.1.0",
     "react-dom": "^19.2.8",
     "react-icons": "^5.7.0",
     "react-router": "^8.4.0",
+    "tailwindcss": "^4.3.5",
     "uuid": "^14.0.2"
   },
   "devDependencies": {

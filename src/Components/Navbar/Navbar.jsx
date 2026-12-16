@@ -1,29 +1,42 @@
-import styles from './Navbar.module.css'
-import { Link } from 'react-router'
+import { useLang } from '../../i18n/LangContext';
+import { Link } from 'react-router';
 
-// - [ ]
+const linkClass =
+  "no-underline text-[#A3A3A3] text-sm cursor-pointer transition-colors duration-300 ease-in-out hover:text-orange-500 font-['Manrope',sans-serif]";
 
-const Navbar = ({col}) => {
+const itemClass = "flex justify-center px-3 gap-10";
+
+const Navbar = ({ col, closeAside }) => {
+  const { t } = useLang();
+
+  const links = [
+    { to: '/', label: t('nav.home') },
+    { to: '/menu', label: t('nav.menu') },
+    { to: '/about', label: t('nav.about') },
+    { to: '/booking', label: t('nav.booking') },
+  ];
+
   return (
-    <>
-      <nav className={styles.nav} style={{
-        display: 'flex',
-        flexDirection: col ? 'column' : 'row',
-        paddingTop: '1px',
-        paddingBottom: col ? '2rem' : '0',
-        gap: '1rem',
-      }} >
-          <li className={styles['nav-item']}>
-            <Link to="/">Главная</Link></li>
-          <li className={styles['nav-item']}>
-            <Link to="/menu">Меню</Link></li>
-          <li className={styles['nav-item']}>
-            <Link to="/about">О нас</Link></li>
-          <li className={styles['nav-item']}>
-            <Link to="/booking">Бронирование</Link></li>
-        </nav>
-    </>
-  )
-}
+    <ul
+      className={
+        col
+          ? 'flex flex-col justify-center items-center pt-px pb-8 gap-4 '
+          : 'flex justify-center items-center max-header:hidden'
+      }
+    >
+      {links.map(({ to, label }) => (
+        <li
+          key={to}
+          onClick={!col ? undefined : closeAside}
+          className={itemClass}
+        >
+          <Link to={to} className={linkClass}>
+            {label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+};
 
-export default Navbar
+export default Navbar;

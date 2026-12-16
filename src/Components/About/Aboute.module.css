@@ -3,9 +3,9 @@
     min-height: 740px;
     max-height: fit-content;
     padding: 0% 80px;
-    gap: 80;
+    gap: 80px;
     display: flex;
-    flex-direction: raw;
+    /*flex-direction: row;*/
     flex-wrap: wrap;
     padding: 30px 10px;
     justify-content: space-around;

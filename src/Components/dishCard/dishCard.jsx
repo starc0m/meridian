@@ -28,7 +28,7 @@ const DishCard = ({
 
         <div className={styles.footer}>
           <span className={styles.price}>
-            {price.toLocaleString('ru-RU')} ₽
+            {/* {price.toLocaleString('ru-RU')} ₽*/}{price} ₽
           </span>
 
           <button onClick={onOrder} className={styles.orderButton}>

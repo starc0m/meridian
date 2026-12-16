@@ -1,6 +1,97 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=Manrope:wght@200..800&display=swap');
 @import url("./reset.css");
+@import "tailwindcss";
 
+
+@import "tailwindcss/preflight" layer(base);
+@import "tailwindcss/utilities" layer(utilities);
+
+@theme {
+  --font-cormorant: "Cormorant Garamond", serif;
+  --font-manrope: "Manrope", sans-serif;
+
+  --color-logo-white: #F5F5F7;
+  --color-logo-orange: #FFA500;
+  --color-bg-bars: #1A1A1A;
+  --color-header-line: #262626;
+  --color-bubl-100: blue;
+
+  --text-logo: 32pt;
+  --text-logo--line-height: 1;
+  --text-label: 8px;
+  --text-label--line-height: 1;
+
+  /* Брейкпоинт — теперь доступен вариант max-header: */
+  --breakpoint-header: 1100px;
+  --breakpoint-xs: 380px;
+  --spacing-913: 913px;
+
+  --text-subtitle: 1.2rem;
+  --text-title: 2.5rem;
+
+
+  --color-logo-orange: #FFA500;
+  --color-surface-dark: #0A0A0A;
+  --color-surface-dark-hover: #1A1A1A;
+
+  --text-subtitle-sm: 0.8rem;   /* .subtitle в Howblock */
+  --text-hero: 3.5rem;          /* .title */
+  --text-step: 3rem;            /* номер шага h1 */
+
+  --container-card: 405px;      /* .card max-width */
+  --spacing-gutter: 7%;         /* padding: 0 7% у .text */
+  /* Цвет подзаголовка */
+  --color-logo-gold: #D99B26;
+
+   /* Размеры, которых нет в дефолтной шкале */
+  --text-hero-subtitle: 10px;
+  --text-hero-title-xsm: 46px;
+  --text-hero-title: 75px;
+
+   /* Тень у заголовка и текста */
+  --drop-shadow-hero: 2px 2px 4px #000000;
+
+   /* Нестандартные брейкпоинты из исходника */
+  --breakpoint-xsm: 480px;   /* @media (min-width: 480px) */
+  --breakpoint-lgg: 996px;   /* @media (min-width: 996px)  */
+  --breakpoint-xl2: 1200px;  /* @media (min-width: 1200px) */
+  /* Цвета подвала */
+  --color-footer-bg: #0d0d0d;
+
+  --color-footer-text: #9e9e9e;
+
+  --color-footer-desc: #888888;
+  --color-footer-gold: #c99b3b;
+  --color-footer-muted: #666666;
+  --color-footer-divider: #222222;
+
+   /* Шрифт логотипа */
+  --font-playfair: "Playfair Display", "Times New Roman", serif;
+
+    /* Размеры текста */
+  --text-footer-logo: 26px;
+  --text-footer-desc: 13px;
+  --text-footer-col-title: 11px;
+  --text-footer-text: 14px;
+  --text-footer-highlight: 15px;
+  --text-footer-copyright: 12px;
+  /* Межбуквенное расстояние логотипа (0.15em — нет в дефолтной шкале) */
+  --tracking-logo: 0.15em;
+   /* Максимальная ширина контента */
+  --container-footer: 1300px;
+   /* Брейкпоинты футера */
+  --breakpoint-tab: 992px;
+  --breakpoint-phone: 600px;
+}
+
+  /* Обёртка над --stroke, чтобы не писать border-[var(--stroke)] */
+@utility border-stroke {
+    border: var(--stroke);
+
+}
+@utility bg-hero {
+  background-image: url('./assets/hero.jpg');
+}
 
 :root {
     overflow-x: hidden;
@@ -27,22 +118,3 @@
 body {
     background-color: var(--background);
 }
-
-/** {
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
-
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-    z-index: 0;
-}
-
-h1{
-    margin-bottom: 0;
-}*/
-
-/**/

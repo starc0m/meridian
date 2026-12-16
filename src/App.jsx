@@ -1,79 +1,93 @@
-import { Routes, Route } from 'react-router'
-import { useState, useEffect } from 'react'
+import { Routes, Route } from 'react-router';
+import { useState } from 'react';
 
-import LogoContainer from './Components/Logo-container/Logo-container'
-import Navbar from './Components/Navbar/Navbar'
-import HeaderActions from './Components/HeaderActions/HeaderActions'
-import SidePanel from './Components/SidePanel/SidePanel'
-import Home from './pages/Home'
-import { HiBars3 } from "react-icons/hi2";
-
-
-import styles from './App.module.css'
+import LogoContainer from './Components/Logo-container/Logo-container';
+import Navbar from './Components/Navbar/Navbar';
+import SidePanel from './Components/SidePanel/SidePanel';
+import Home from './pages/Home';
+import { HiBars3 } from 'react-icons/hi2';
+import SwitchLang from './Components/SwitchLang/SwitchLang';
+import { useLang } from './i18n/LangContext';
+import AuthModal from './Components/AuthModal/AuthModal';
+import BookingPage from './pages/Booking';
 
 function App() {
-  const [openSidePanel, setOpenSidePanel] = useState(false)
-  const [size, setSize] = useState("lg")
+  const [isSidePanel, setOpenSidePanel] = useState(false);
+  const [isModalOpen, SetModalOpen] = useState(false);
+  const [authTab, setAuthTab] = useState('login');
+  const { t } = useLang();
 
-  useEffect(() => {
-    const handleResize = () => {
-      const width = window.innerWidth;
-
-      if (width < 700) {
-        setSize("sm");
-      } else if (width < 1200) {
-        setSize("md");
-      } else {
-        setSize("lg");
-      }
-    };
-
-    handleResize();
-
-    window.addEventListener("resize", handleResize);
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   return (
     <>
-      <header className={styles.h}>
-        {size === "lg" ? (
-          <>
-            <LogoContainer />
-            <Navbar />
-            <HeaderActions/>
-          </>
-        ) : size === "md" ? (
-          <>
-              <LogoContainer />
-
-              {/* Burger menu */}
-              <span  onClick={() => setOpenSidePanel(!openSidePanel)} open={openSidePanel}>
-               <HiBars3 color='white' size={'32px'}/>
-              </span>
-          </>
-        ) : (
-            <>
-                <LogoContainer />
-
-                {/* Burger menu */}
-                <span className={styles.burger} onClick={() => setOpenSidePanel(!openSidePanel)} open={openSidePanel}>
-                 <HiBars3 color='white' size={'32px'}/>
-                </span>
-            </>
-        )}
+      <header className="sticky top-0 z-1 flex items-center justify-between border-b border-header-line bg-black px-20 py-0 max-header:px-7.5 max-header:py-1.25">
+        <LogoContainer />
+        <Navbar closeAside={() => setOpenSidePanel(false)} />
+        <button
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded={isSidePanel}
+          onClick={() => setOpenSidePanel((prev) => !prev)}
+          className="cursor-pointer hidden max-header:block"
+        >
+          <HiBars3 color="white" size={32} />
+        </button>
+        {/* фиктивный блок*/}
+        <div className="flex gap-5 my-2 max-header:hidden">
+          <SwitchLang  onClick={()=>{ setAuthTab('login'); SetModalOpen(true); }} />
+          <button
+            type="button"
+            onClick={()=>{ setAuthTab('login'); SetModalOpen(true); }}
+            className="h-9.5 w-19.75 rounded border
+              border-logo-orange
+              bg-surface-dark
+              text-white
+              transition-colors
+              duration-300
+              ease-in-out
+              hover:bg-logo-orange
+              hover:text-black
+              active:bg-logo-orange
+              active:duration-100 visible"
+          >
+            {t('header.login')}
+          </button>
+          <button type="button" className="text-zinc-500 hover:text-zinc-200 transition-all" onClick={()=>{ setAuthTab('register'); SetModalOpen(true); }}>{t('header.register')}</button>
+        </div>
       </header>
-
-      <SidePanel className={styles.sidePanel} open={openSidePanel} onClose={() => setOpenSidePanel(false)} />
+      <AuthModal
+        open={isModalOpen}
+        initialTab={authTab}
+        onClose={() => SetModalOpen(false)}
+      />
+      <SidePanel
+        open={isSidePanel}
+        onClose={() => setOpenSidePanel(false)}
+        children={<button
+            type="button"
+            onClick={()=>{ setAuthTab('login'); SetModalOpen(true); }}
+            className="h-9.5 w-19.75 rounded border align-middle
+              border-logo-orange
+              bg-surface-dark
+              text-white
+              transition-colors
+              duration-300
+              ease-in-out
+              hover:bg-logo-orange
+              hover:text-black
+              active:bg-logo-orange
+              active:duration-100 visible mx-auto"
+          >
+            {t('header.login')}
+          </button>}
+      />
 
       <Routes>
-        <Route path="/" element={<><Home /></>} />
-
-
+        <Route path="/" element={<Home />} />
+        <Route path="/booking" element={<BookingPage />} />
       </Routes>
     </>
-  )
+  );
 }
 
 export default App;

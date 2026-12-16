@@ -1,0 +1,78 @@
+{
+  "nav": {
+    "home": "Home",
+    "menu": "Menu",
+    "about": "About",
+    "booking": "Reservation"
+  },
+  "header": {
+    "login": "Log in",
+    "register":"Registration"
+  },
+  "hero": {
+    "subtitle": "FINE DINING RESTAURANT WITH ITS OWN WINE CELLAR",
+    "title": "The art of gastronomy in an atmosphere of privacy",
+    "text": "Refined flavor pairings, signature plating from our chef, and impeccable service in the south of the historic center."
+  },
+  "popular": {
+    "subtitle": "Masterpieces of Our Menu",
+    "title": "Seasonal favorites",
+    "description": "Every dish is a story made of rare ingredients, recreated with respect for the traditions of local farming.",
+    "order": "Order"
+  },
+  "dishes": {
+    "filetMignon": {
+      "name": "Filet Mignon",
+      "description": "With premium white truffle potato purée and a sauce of aged port wine.",
+      "price": "2,400 ₽"
+    },
+    "tunaTartare": {
+      "name": "Tuna Tartare",
+      "description": "Ripe avocado, yuzu-ponzu citrus dressing, seaweed chips, and sesame oil.",
+      "price": "3,000 ₽"
+    },
+    "grilledOctopus": {
+      "name": "Grilled Octopus",
+      "description": "Served on a bed of spicy romesco sauce with roasted baby potatoes and pickled fennel.",
+      "price": "3,500 ₽"
+    }
+  },
+  "about": {
+    "subtitle": "The Meridian Atmosphere",
+    "title": "Where time slows down",
+    "text1": "Our interior is designed as a quiet haven in the heart of the metropolis. A glass dome above the fireplace area, natural rough-hewn stone, abundant greenery, and hidden private rooms create an aura of exclusivity.",
+    "text2": "Every evening we play soft live jazz, and the lighting is individually adjusted for each table so your dinner unfolds in perfect seclusion."
+  },
+  "how": {
+    "subtitle": "Fast & Simple",
+    "title": "How to book a visit",
+    "text": "In just three simple steps you guarantee yourself a perfect evening at our restaurant with no unnecessary waiting.",
+    "step1": {
+      "title": "Choose your details",
+      "text": "Pick a suitable date, exact time, and number of guests in the interactive form."
+    },
+    "step2": {
+      "title": "Confirm the booking",
+      "text": "Review the details and confirm with a single tap — no calls, no waiting."
+    },
+    "step3": {
+      "title": "We'll be expecting you",
+      "text": "Receive confirmation and arrive at the appointed time — your table is ready."
+    }
+  },
+  "footer": {
+    "logo": "MERIDIAN",
+    "description": "A premium gastronomic restaurant in the very heart of the city. Signature cuisine, a wine cellar, and an unforgettable atmosphere of comfort.",
+    "contactsTitle": "CONTACTS",
+    "phone": "+7 (495) 123-45-67",
+    "email": "info@meridian-restaurant.ru",
+    "address": "24 Pyatnitskaya St., Moscow",
+    "hoursTitle": "OPENING HOURS",
+    "hours1": "Sun – Thu: 12:00 – 23:00",
+    "hours2": "Fri – Sat: 12:00 – 01:00",
+    "kitchenHours": "Kitchen open until 22:30",
+    "copyright": "© 2026 Meridian Restaurant. All rights reserved.",
+    "privacy": "Privacy policy",
+    "bookingRules": "Booking rules"
+  }
+}

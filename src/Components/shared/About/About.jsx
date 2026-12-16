@@ -1,6 +1,6 @@
 import styles from './Aboute.module.css'
-import hall from './../../assets/hall.png'
-import { useLang } from '../../i18n/LangContext'
+import hall from '../../../assets/hall.png'
+import { useLang } from '../../../i18n/LangContext'
 
 const Aboute = () => {
   const { t } = useLang();

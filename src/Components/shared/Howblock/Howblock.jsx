@@ -1,4 +1,4 @@
-import { useLang } from '../../i18n/LangContext';
+import { useLang } from '../../../i18n/LangContext';
 import { FaRegCheckCircle } from 'react-icons/fa';
 
 const STEPS = ['step1', 'step2', 'step3'];

@@ -31,10 +31,12 @@ const DishCard = ({
             {/* {price.toLocaleString('ru-RU')} ₽*/}{price} ₽
           </span>
 
-          <button onClick={onOrder} className={styles.orderButton}>
-            Заказать
-            <HiChevronRight  size={'16px'}/>
-          </button>
+          {onOrder && (
+            <button type="button" onClick={onOrder} className={styles.orderButton}>
+              Заказать
+              <HiChevronRight size="16px" />
+            </button>
+          )}
         </div>
       </div>
     </div>

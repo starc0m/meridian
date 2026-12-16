@@ -1,4 +1,4 @@
-import { useLang } from '../../i18n/LangContext';
+import { useLang } from '../../../i18n/LangContext';
 
 const Hero = () => {
   const { t } = useLang();

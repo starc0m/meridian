@@ -1,6 +1,6 @@
 # Meridian
 
-Meridian is a responsive restaurant website built with React and Vite. It includes a restaurant landing page, menu highlights, multilingual content, mobile navigation, an authentication interface, and a booking page scaffold.
+Meridian is a responsive restaurant website built with React and Vite. It includes restaurant, menu, about, and booking pages, multilingual content, mobile navigation, and an authentication interface.
 
 ## Features
 
@@ -8,7 +8,8 @@ Meridian is a responsive restaurant website built with React and Vite. It includ
 - Russian and English interface with translations in `src/i18n/`.
 - Responsive navigation with a mobile side panel.
 - Sign in and registration modal UI. Forms are presentation only and are not connected to an API.
-- Booking route at `/booking` (currently a page scaffold).
+- Menu, about, and booking routes at `/menu`, `/about`, and `/booking`.
+- Responsive reservation form UI; it is not connected to a booking service.
 - Reusable React components styled with Tailwind CSS utilities and CSS Modules.
 
 ## Tech stack
@@ -57,20 +58,27 @@ Vite prints the local URL in the terminal. The development server is configured 
 src/
 ├── assets/                  # Images used by the site
 ├── Components/
-│   ├── About/                # Restaurant introduction
-│   ├── AuthModal/            # Sign in and registration UI
-│   ├── Footer/               # Contact information and footer
-│   ├── Hero/                 # Landing page hero
-│   ├── Howblock/             # Booking information section
-│   ├── Logo-container/       # Brand mark
-│   ├── Modal/                # Reusable modal dialog
-│   ├── Navbar/               # Main navigation
-│   ├── SidePanel/            # Mobile navigation panel
-│   ├── SwitchLang/           # Language selector
-│   ├── dishCard/             # Menu item card
-│   └── popular-dishes/       # Featured menu items
+│   ├── shared/               # Composed sections and site-wide blocks
+│   │   ├── About/
+│   │   ├── AuthModal/
+│   │   ├── Footer/
+│   │   ├── Hero/
+│   │   ├── Howblock/
+│   │   ├── Logo-container/
+│   │   ├── Navbar/
+│   │   ├── popular-dishes/
+│   │   ├── SidePanel/
+│   │   └── SwitchLang/
+│   └── ui/                   # Reusable interface elements
+│       ├── Input/
+│       ├── Modal/
+│       └── dishCard/
 ├── i18n/                     # Language context and translation files
-├── pages/                    # Home and booking pages
+├── pages/
+│   ├── about/
+│   ├── booking/
+│   ├── home/
+│   └── menu/
 ├── App.jsx                   # Application layout and routes
 ├── index.css                 # Global styles and Tailwind theme
 └── main.jsx                  # Application entry point
@@ -82,4 +90,4 @@ The language selector switches between Russian (`ru`) and English (`en`). The se
 
 ## Project status
 
-This is a frontend project in development. Authentication and booking flows are not connected to backend services.
+This is a frontend project in development. Authentication and reservation forms are presentation only and are not connected to backend services.

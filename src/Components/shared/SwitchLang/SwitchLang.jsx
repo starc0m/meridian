@@ -1,9 +1,8 @@
 import clsx from 'clsx';
-import { useLang } from '../../i18n/LangContext';
-import {useState } from 'react';
+import { useLang } from '../../../i18n/LangContext';
 
 
-const SwitchLang = ({ setOpenSidebar, StyleAside}) => {
+const SwitchLang = ({ StyleAside}) => {
   const { lang, setLang } = useLang();
 
   return (
@@ -13,7 +12,7 @@ const SwitchLang = ({ setOpenSidebar, StyleAside}) => {
         value={lang}
         onChange={(e) => setLang(e.target.value)}
         aria-label="Выбор языка"
-        
+
         className="h-6.25 w-10.75 align-middle cursor-pointer appearance-auto border-none bg-transparent text-white"
       >
         <option className="h-7.5 w-25 bg-surface-dark text-white" value="ru">
@@ -24,7 +23,6 @@ const SwitchLang = ({ setOpenSidebar, StyleAside}) => {
         </option>
       </select>
 
-      {/* <div className="h-1.25 w-1.25 rounded-full bg-logo-orange" aria-hidden="true" /> */}
 
 
     </div>

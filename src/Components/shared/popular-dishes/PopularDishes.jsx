@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
-import DishCard from '../dishCard/dishCard';
-import minion from '../../assets/file-minion.png';
-import octopus from '../../assets/Grilled-octopus.png';
-import tartar from '../../assets/tuna-tartar.png';
-import { useLang } from '../../i18n/LangContext';
+import DishCard from '../../ui/dishCard/dishCard';
+import minion from '../../../assets/file-minion.png';
+import octopus from '../../../assets/Grilled-octopus.png';
+import tartar from '../../../assets/tuna-tartar.png';
+import { useLang } from '../../../i18n/LangContext';
 
 // Ссылки, чтобы скачать реальные фото блюд с Unsplash в папку проекта:
 // duck: https://unsplash.com/photos/chef-garnishing-seared-duck-breast-xtoXNpTaSaA

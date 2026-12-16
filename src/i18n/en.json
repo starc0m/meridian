@@ -20,6 +20,23 @@
     "description": "Every dish is a story made of rare ingredients, recreated with respect for the traditions of local farming.",
     "order": "Order"
   },
+  "menuPage": {
+    "title": "Our Menu"
+  },
+  "bookingPage": {
+    "subtitle": "Your evening at Meridian",
+    "title": "Reserve a table",
+    "description": "Leave your contact details and choose a convenient time. We look forward to welcoming you.",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "phone": "Phone",
+    "phonePlaceholder": "+7 (___) ___-__-__",
+    "date": "Date",
+    "time": "Time",
+    "guests": "Number of guests",
+    "note": "Visit notes",
+    "submit": "Request a reservation"
+  },
   "dishes": {
     "filetMignon": {
       "name": "Filet Mignon",

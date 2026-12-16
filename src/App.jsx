@@ -1,15 +1,17 @@
 import { Routes, Route } from 'react-router';
 import { useState } from 'react';
 
-import LogoContainer from './Components/Logo-container/Logo-container';
-import Navbar from './Components/Navbar/Navbar';
-import SidePanel from './Components/SidePanel/SidePanel';
-import Home from './pages/Home';
+import LogoContainer from './Components/shared/Logo-container/Logo-container';
+import Navbar from './Components/shared/Navbar/Navbar';
+import SidePanel from './Components/shared/SidePanel/SidePanel';
+import Home from './pages/home/Home';
 import { HiBars3 } from 'react-icons/hi2';
-import SwitchLang from './Components/SwitchLang/SwitchLang';
+import SwitchLang from './Components/shared/SwitchLang/SwitchLang';
 import { useLang } from './i18n/LangContext';
-import AuthModal from './Components/AuthModal/AuthModal';
-import BookingPage from './pages/Booking';
+import AuthModal from './Components/shared/AuthModal/AuthModal';
+import BookingPage from './pages/booking/Booking';
+import MenuPage from './pages/menu/Menu';
+import AboutPage from './pages/about/About';
 
 function App() {
   const [isSidePanel, setOpenSidePanel] = useState(false);
@@ -52,7 +54,7 @@ function App() {
           >
             {t('header.login')}
           </button>
-          <button type="button" className="text-zinc-500 hover:text-zinc-200 transition-all" onClick={()=>{ setAuthTab('register'); SetModalOpen(true); }}>{t('header.register')}</button>
+          <button type="button" className={"text-zinc-500 hover:text-zinc-200 transition-all"} onClick={()=>{ setAuthTab('register'); SetModalOpen(true); }}>{t('header.register')}</button>
         </div>
       </header>
       <AuthModal
@@ -81,11 +83,14 @@ function App() {
             {t('header.login')}
           </button>}
       />
-
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/booking" element={<BookingPage />} />
-      </Routes>
+      <main className='h-full'>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/menu" element={<MenuPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/booking" element={<BookingPage />} />
+        </Routes>
+      </main>
     </>
   );
 }

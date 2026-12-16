@@ -1,6 +1,6 @@
 import { FaInstagram } from 'react-icons/fa6';
 import { FaWhatsapp, FaTelegramPlane } from 'react-icons/fa';
-import { useLang } from '../../i18n/LangContext';
+import { useLang } from '../../../i18n/LangContext';
 
 const SOCIALS = [
   { label: 'Instagram', Icon: FaInstagram },

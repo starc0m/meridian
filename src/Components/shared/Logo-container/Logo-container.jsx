@@ -1,5 +1,5 @@
-import { useLang } from '../../i18n/LangContext';
-import mobileLogo from '../../assets/icons8-m-64.png';
+import { useLang } from '../../../i18n/LangContext';
+import mobileLogo from '../../../assets/icons8-m-64.png';
 
 const LogoContainer = () => {
   const { t } = useLang();

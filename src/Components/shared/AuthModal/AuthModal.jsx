@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import Modal from '../Modal/Modal';
+import Modal from '../../ui/Modal/Modal';
 
-export const inputClassName = 'w-full rounded border border-neutral-700 bg-neutral-950 px-4 py-3 text-sm text-white placeholder:text-neutral-500 outline-none transition-colors focus:border-logo-orange focus:ring-1 focus:ring-logo-orange';
+const inputClassName = 'w-full rounded border border-neutral-700 bg-neutral-950 px-4 py-3 text-sm text-white placeholder:text-neutral-500 outline-none transition-colors focus:border-logo-orange focus:ring-1 focus:ring-logo-orange';
 
 const AuthModal = ({ open, onClose, initialTab = 'login' }) => {
   const [activeTab, setActiveTab] = useState(initialTab);
@@ -9,6 +9,7 @@ const AuthModal = ({ open, onClose, initialTab = 'login' }) => {
 
   useEffect(() => {
     if (open) setActiveTab(initialTab);
+
   }, [open, initialTab]);
 
   return (
